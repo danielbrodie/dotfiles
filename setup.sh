@@ -61,6 +61,7 @@ backup_and_copy "$SCRIPT_DIR/starship/starship.toml"   "$HOME/.config/starship.t
 backup_and_copy "$SCRIPT_DIR/tmux/tmux.conf"           "$HOME/.tmux.conf"
 backup_and_copy "$SCRIPT_DIR/tmux/thumbs-open.sh"      "$HOME/.config/tmux/thumbs-open.sh"
 chmod +x "$HOME/.config/tmux/thumbs-open.sh"
+backup_and_copy "$SCRIPT_DIR/nameplate/fleet.json"     "$HOME/.config/nameplate/fleet.json"
 
 echo ""
 echo "Done. See the top of this script for post-install steps."

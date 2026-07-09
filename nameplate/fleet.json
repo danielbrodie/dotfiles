@@ -1,0 +1,11 @@
+{
+  "valentine": { "name": "valentine", "color": "#F38BA8", "glyph": "❤️" },
+  "felix": { "name": "felix", "color": "#89B4FA", "glyph": "🐈‍⬛" },
+  "clover": { "name": "clover", "color": "#A6E3A1", "glyph": "☘️" },
+  "buffy": { "name": "buffy", "color": "#CBA6F7", "glyph": "🦇" },
+  "buffybuntu": { "name": "buffybuntu", "color": "#FAB387", "glyph": "🧛" },
+  "hiro": { "name": "hiro", "color": "#F9E2AF", "glyph": "⚔️" },
+  "chanced": { "name": "chanced", "color": "#EBA0AC", "glyph": "🎲" },
+  "holly": { "name": "holly", "color": "#94E2D5", "glyph": "🌿" },
+  "ll-usa-ubuntu-2gb-ash-1": { "name": "pv-way", "color": "#74C7EC", "glyph": "🎪" }
+}
