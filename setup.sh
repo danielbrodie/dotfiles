@@ -63,5 +63,12 @@ backup_and_copy "$SCRIPT_DIR/tmux/thumbs-open.sh"      "$HOME/.config/tmux/thumb
 chmod +x "$HOME/.config/tmux/thumbs-open.sh"
 backup_and_copy "$SCRIPT_DIR/nameplate/fleet.json"     "$HOME/.config/nameplate/fleet.json"
 
+# ECOSYSTEM.md is symlinked, not copied: it's edited in place at
+# ~/Projects/ECOSYSTEM.md (each repo's CLAUDE.md imports it) and the
+# tracked copy must stay canonical.
+mkdir -p "$HOME/Projects"
+ln -sf "$SCRIPT_DIR/projects/ECOSYSTEM.md" "$HOME/Projects/ECOSYSTEM.md"
+echo "  [linked] $HOME/Projects/ECOSYSTEM.md"
+
 echo ""
 echo "Done. See the top of this script for post-install steps."
