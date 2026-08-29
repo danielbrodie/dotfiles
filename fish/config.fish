@@ -56,6 +56,17 @@ fzf --fish | source
 # ---------------------------------------------------------
 zoxide init fish | source
 
+# ---------------------------------------------------------
+# fnox: auto-load secrets only in a local interactive shell
+# ---------------------------------------------------------
+if command -q fnox
+    if status is-interactive; and not set -q SSH_TTY
+        fnox activate fish | source
+    else
+        fnox activate fish --no-hook-env | source
+    end
+end
+
 if status is-interactive
     # Commands to run in interactive sessions can go here
 end
