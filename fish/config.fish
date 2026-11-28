@@ -7,6 +7,9 @@ set -gx EDITOR nvim
 set -gx COLORTERM truecolor
 set -gx LANG en_US.UTF-8
 set -gx CLAUDE_CODE_NO_FLICKER 1
+# Homebrew never removes dependencies on its own; run `brew autoremove` on
+# purpose. 2026-11-27: `brew uninstall gemini-cli` auto-removed node.
+set -gx HOMEBREW_NO_AUTOREMOVE 1
 
 # PATH additions
 # Homebrew (macOS) -- only add if present
