@@ -14,6 +14,7 @@ set -gx HOMEBREW_NO_AUTOREMOVE 1
 # PATH additions
 # Homebrew (macOS) -- only add if present
 test -d /opt/homebrew/bin; and fish_add_path /opt/homebrew/bin
+test -d /opt/homebrew/sbin; and fish_add_path /opt/homebrew/sbin
 fish_add_path $HOME/.local/bin
 fish_add_path $HOME/go/bin
 
@@ -43,6 +44,13 @@ abbr -a ta tmux attach -t
 abbr -a tls tmux ls
 abbr -a tns tmux new -s
 abbr -a tkill tmux kill-session -t
+abbr -a t tmux new -As main  # attach to or create the 'main' session
+
+# git worktrees
+abbr -a gwt git worktree
+abbr -a gwtl git worktree list
+abbr -a gwta git worktree add
+abbr -a gwtr git worktree remove
 
 # ---------------------------------------------------------
 # Greeting: suppress the default welcome message
@@ -58,6 +66,13 @@ fzf --fish | source
 # Zoxide integration (use 'z' to jump to directories)
 # ---------------------------------------------------------
 zoxide init fish | source
+
+# ---------------------------------------------------------
+# mise: per-repo tool versions, env, and tasks (mise.toml)
+# ---------------------------------------------------------
+if command -q mise
+    mise activate fish | source
+end
 
 # ---------------------------------------------------------
 # fnox: auto-load secrets only in a local interactive shell
@@ -76,3 +91,15 @@ end
 
 # OrbStack (macOS/Windows) -- only source if present
 test -f ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish
+
+# Floor for the open-file soft limit. launchd's default (256) starves codex, whose
+# MCP stdio servers leak pipe fds (openai/codex#26984). Backstop for shells that
+# arrive under a low limit, e.g. over ssh.
+if test (ulimit -n) != unlimited; and test (ulimit -n) -lt 8192
+    ulimit -n 8192
+end
+
+# pip may only install into a virtualenv, never into Homebrew/system Python, even
+# with --break-system-packages. Scripts declare deps inline (PEP 723) and run via
+# `uv run`; projects use pyproject + uv. (fleet-wide rule, 2026-09-22)
+set -gx PIP_REQUIRE_VIRTUALENV 1
