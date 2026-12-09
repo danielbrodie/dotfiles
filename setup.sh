@@ -51,6 +51,7 @@ echo "Deploying dotfiles..."
 echo ""
 
 backup_and_copy "$SCRIPT_DIR/git/.gitconfig"           "$HOME/.gitconfig"
+backup_and_copy "$SCRIPT_DIR/git/ignore"               "$HOME/.config/git/ignore"
 backup_and_copy "$SCRIPT_DIR/ghostty/config"          "$HOME/.config/ghostty/config"
 if [[ "$(uname)" == Darwin ]]; then
     backup_and_copy "$SCRIPT_DIR/ghostty/config.macos" "$HOME/.config/ghostty/config.local"
